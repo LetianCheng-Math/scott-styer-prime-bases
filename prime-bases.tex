@@ -1,0 +1,287 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,tgpagella,microtype}
+\usepackage{geometry,booktabs,xcolor,titlesec}
+\geometry{left=25.5mm,right=25.5mm,top=25mm,bottom=23mm}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{sea}{HTML}{146859}
+\definecolor{slate}{HTML}{4B6174}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={A conditional proof of the prime-base Scott-Styer conjecture}]{hyperref}
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{1.15em}
+\setlength\parskip{1.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{5pt}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\OAI}{\hyperlink{refO}{\textcolor{sea}{[O]}}}
+\newcommand{\LSS}{\hyperlink{refL}{\textcolor{sea}{[LSS]}}}
+\newcommand{\Vout}{\hyperlink{refV}{\textcolor{sea}{[V]}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eqn}[1]{\textup{(#1)}}
+\newcommand{\mainhead}[1]{{\color{ink}\bfseries\fontsize{21}{25}\selectfont #1\par}}
+\begin{document}
+\noindent\mainhead{A conditional proof of the prime-base\\ Scott--Styer conjecture}
+\vspace{7pt}
+\noindent{\color{sea}\rule{28mm}{1.05pt}}\par
+\vspace{5pt}
+\noindent
+How often can two powers of fixed primes add up to a power of a third
+fixed prime? Le, Scott and Styer reduced the question to one configuration
+in which the largest prime exceeds the square of the middle one.
+We rule it out using a dihedral height comparison and an explicit
+irrationality estimate for $\sqrt[3]{2}$. The argument also gives a
+separation theorem that allows either odd base to be composite.
+
+\section{The six exceptional triples}
+Let $N(a,b,c)$ count the positive integer triples $(x,y,z)$ satisfying
+$a^x+b^y=c^z$. The following is Conjecture~1.1 of \LSS.
+The condition throughout this note is the validity of the dihedral
+height estimates in the December 14 preprint \OAI, specified in
+Section~2.
+
+\lead{Theorem 1.}For distinct primes $a,b,c$ with $a<b$, we have
+$N(a,b,c)\le 1$ except for the following six triples. The table gives
+all solutions in each case.
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+$(a,b,c)$ & $N$ & $(x,y,z)$\\
+\midrule
+$(2,3,5)$ & 2 & $(1,1,1),\ (4,2,2)$\\
+$(2,3,11)$ & 2 & $(1,2,1),\ (3,1,1)$\\
+$(2,5,3)$ & 2 & $(1,2,3),\ (2,1,2)$\\
+$(2,7,3)$ & 2 & $(1,1,2),\ (5,2,4)$\\
+$(3,5,2)$ & 3 & $(1,1,3),\ (1,3,7),\ (3,1,5)$\\
+$(3,13,2)$ & 2 & $(1,1,4),\ (5,1,8)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Theorem 2.}Let $P>1$ be odd. If $2^X+P^Y$ is a perfect power
+with $X$ even, its base must be less than $P^2$. More precisely,
+\begin{equation}
+ 2^X+P^Y=Q^Z,\qquad 2\mid X,\quad Z\ge2\quad\Longrightarrow\quad Q<P^2
+\end{equation}
+for positive integers $X,Y,Q,Z$. For $Q\ge 2^{30}$ the proof needs no new search.
+
+\lead{Deduction of Theorem 1.}By \LSS, Theorem 1.2,
+the six rows are complete. Any other exception would have $(a,b,c)=(2,p,q)$,
+where $p>10^9$ and $q>10^{18}$, with
+\[
+ q=2^u+p^v,\qquad q^Z=2^X+p^Y .
+\]
+Here $v$ and $X$ are even, $Y$ is odd and $Z>1$ is odd. The first
+equation gives $q>p^2$. The second contradicts Theorem 2 with
+$P=p$, $Q=q$.\hfill$\square$
+
+\medskip
+\noindent
+On p.~310 of \LSS, the authors explain how Beal's conjecture would
+handle $Y>1$ and single out $Y=1$ as the obstruction. We use the
+height estimates directly in both cases. The general Scott--Styer
+conjecture for coprime bases remains outside the scope of this argument.
+\newpage
+\section{The dihedral height estimate}
+For $d\ge1$ write $U(d)=\prod_{\ell\mid d}\ell^{\max(0,3-v_\ell(d))}$, with
+$\ell$ prime. Thus $U(d)$ is the least positive multiplier making
+every prime divisor of $d$ occur at least three times.
+We have $U(d)\le d^2$ and $U(P^Y)=1$ for $Y\ge3$.
+All logarithms are natural and decimals denote exact rationals.
+
+\lead{Height input.}Take nonzero pairwise coprime integers $A=B+C$
+with $|A|\le\min(|B|,|C|)$. Put $H=\log\max(|B|,|C|)$.
+For each prime $\ell$ let $g_\ell$ denote the mean gain, including
+the finite height correction once, in units of $\log\ell$.
+In the notation of \OAI, $g_\ell=\sum_{v\mid\ell}n_v\overline{g_v+\delta_v}$,
+where $n_v$ are the normalised local degrees and the bar averages over the six points above the sum.
+On the dihedral cover $D$, \OAI, equations (4.5)--(4.6) and
+Lemma 7.2, give
+\begin{equation}
+ \sum_\ell g_\ell\log\ell
+ < H/6+.313+\tfrac14\log3-.256040 .
+\end{equation}
+Indeed, $|A|/\exp H\le 1/2$, and substituting
+$\lambda_v=\gamma_v-\overline{g_v+\delta_v}$ in (4.6) cancels
+the targets. We use the following local bounds, with
+$s=.146745$, $r=.1325$, $t_3=.04202$ and $t_j=.05112$ for $j\ge4$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Divisible term & Order $m$ at $\ell$ & Lower bound for $g_\ell$\\
+\midrule
+$A$, odd $\ell$ & $m\ge1$ & $-\tfrac5{39}\max(0,3-m)$\\
+$B$, odd $\ell$ & $m\ge7$ & $r m$\\
+$C$, odd $\ell$ & $m\ge3$ & $t_m m$\\
+$B$, $\ell=2$ & $m\ge4$ & $s m+.20748$\\
+$A$, $\ell=2$ & $m\ge2$ & $4/13$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Use zero for three units. At $\ell=3$, subtract $7/78$ once in all cases.
+For $\ell>3$ use \OAI, (5.1) and
+Lemmas 5.1--5.3. For $B$ the bound $4(.12199)+(m-4)s$ exceeds
+$rm$ from $m=7$ on. For $C$ the increment $.107545/2$ exceeds
+$.05112$. At $2$, Lemma 6.1 gives the stated gain for $A$ when $m\ge3$
+and adds $.3065$ to the bound for $B$, giving the displayed intercept.
+
+\lead{The unmeasured term.}
+Set $w^2=-B/C$ and $\xi^3=(1+w)/(1-w)$.
+At $\ell>3$ dividing $A$, the factors $1\pm w$ have valuations $0,m$ in some order, so
+$\xi$ or its inverse has valuation $m/3$. In this tame extension,
+Lemma 4.1 gives a first-order coefficient of valuation at least
+$m/3-1$. The integral chart in the proof of Lemma 5.3 preserves
+the lower bound truncated at zero. Lemma 5.2 at weight zero thus
+costs at most $\tfrac5{13}\max(0,1-m/3)$.
+
+At $3$, Lemma 6.4 covers units and orders at least three.
+For $3\mid A$ of order one or two, the calculation immediately before
+that lemma gives a derivative bound $-h$, where
+$h=\max(1/2,3/2-m/3)$. Lemma 5.2 gives
+$-5h/13+4/39=-7/78-5(3-m)/39$.
+The finite correction is nonnegative here.
+
+
+At $v_2(A)=2$, write $w=1+2u$. Then $u^2+u=-A/(4C)$ has
+irreducible separable reduction over $\mathbb F_2$. Thus $u$ and $1+u$
+are unramified units, as are the cube roots of $-(1+u)/u$.
+An integral chart has nonnegative first-order valuation, so the zero-weight
+gain is nonnegative. Both $1\pm w$ have valuation one, so \OAI, Section 3.3,
+adds $1/3>4/13$.
+\newpage
+\section{Proof of Theorem 2}
+Suppose $2^X+P^Y=Q^Z$ with $Q\ge P^2$ and $X$ even. Then $Q$ is odd,
+and a common prime of $P,Q$ would divide $2^X$. Thus the three terms
+are pairwise coprime and $Q>P^2$. Put $L=2^{X/2}$.
+
+\lead{Even $Z$.}Let $T=Q^{Z/2}$. The coprime positive odd factors
+$T\pm L$ of $P^Y$ are $a^Y,b^Y$ with $a>b$. As $P^Y>T> P^2$,
+we have $Y\ge3$. But $a^Y-b^Y=2L$ is a power of two. An odd prime
+divisor of $Y$ would give an odd geometric-sum factor greater than one.
+Otherwise $4\mid Y$, and $a^{Y/2}+b^{Y/2}>2$ is $2\bmod 8$,
+again impossible.
+
+Hence $Z$ is odd and at least three. Put $H=Z\log Q$ and
+\[
+ K=.313+\bigl(\tfrac14+\tfrac7{78}\bigr)\log3-.256040.
+\]
+We put the smaller summand in $A$ and the larger one in $B$ up
+to sign. In either ordering $\log|B|>H-\log 2$. If $B$ is even, then
+$2^X>Q^Z/2>4$, so $X\ge4$.
+
+\lead{When $2^X>P^Y$.}
+Set $(A,B,C)=(-P^Y,2^X,-Q^Z)$. Every prime divisor of $C$ has
+order at least $Z$. By (2) and the table,
+\[
+ (s+t_Z-1/6)H
+ < \tfrac5{39}\log U(P^Y)+ K+(s-.20748)\log2 .
+\]
+The constant is below $.39$. Multiplying by $39/5$
+and using
+$\tfrac{39}5(s+t_3-1/6)>.17$ and
+$\tfrac{39}5(s+t_4-1/6)>.24$ gives
+\begin{equation}
+ \log U(P^Y)>
+ \begin{cases}
+  .17H-3.1 & (Z=3),\\
+  .24H-3.1 & (Z\ge4).
+ \end{cases}
+\end{equation}
+The inequality measures the prime factors of $P^Y$ that occur only
+once or twice. If $Y\ge3$, there are none and $H<3.1/.17$.
+If $Y=1$ and
+$Z\ge5$, we have $U(P)\le P^2<Q$, whence
+\begin{equation}
+ (.24Z-1)\log Q<3.1,\qquad H<77.5 .
+\end{equation}
+
+\lead{When $2^X<P^Y$.}
+Here $P^{2Z}<Q^Z<2P^Y$. If $Y<2Z$, division by $P^Y$ would give $P<2$. Thus $Y\ge2Z\ge6$.
+Equality $Y=6$ would require $Z=3$, leaving the odd factor
+$Q^2+QP^2+P^4>1$ in $Q^3-P^6=2^X$. Hence $Y\ge7$.
+With $(A,B,C)=(2^X,-P^Y,Q^Z)$, equation (2) now gives
+\[
+ (r+t_3-1/6)H<K+(r-4/13)\log2<.31,\qquad H<40 .
+\]
+
+\lead{The square $Y=2$.}
+The factors $L\pm iP$ are coprime in $\Z[i]$ since
+$\gcd(L,P)=1$ and their norms are odd. Unique factorisation gives
+$L+iP=(a+ib)^Z$ with $a^2+b^2=Q$, absorbing the unit since $Z$
+is odd. Reduction modulo $2$ shows $a$ is even and $b$ is odd.
+The real part divided by $a$ is odd, as its last term is
+$\pm Z b^{Z-1}$ and all others contain $a^2$. Thus $|a|=L$, but
+$L^2=Q^Z-P^2>Q$.
+
+\lead{The linear term $Y=1$.}
+Here $P<\sqrt Q$, so $2^X>P$. For $Z\ge5$ we have (4). Only $Z=3$ still needs a bound.
+\newpage
+\section{The cubic gap and the finite check}
+Suppose $Q^3-2^X=P<\sqrt Q$. Put $\alpha=\sqrt[3]{2}$ and
+$\kappa=2.4325$. Voutier \Vout, Corollary~2.2 and Table~1, proved
+$|\alpha-a/b|>1/(4b^\kappa)$ for integers $a,b$ with $b>0$.
+We claim that
+\[
+ P>\tfrac14 Q^{3-\kappa}.
+\]
+If $3\mid X$, factoring the difference of cubes gives $P>Q^2$.
+For $X=3k+1$, set $d=2^k<Q$. The same factorisation yields
+\[
+ P>(Q-\alpha d)Q^2>\frac{Q^2}{4d^{\kappa-1}}>
+ \tfrac14 Q^{3-\kappa}.
+\]
+For $X=3k+2$, put $t=2^{k+1}/Q$. Then
+$t^3=2-2P/Q^3>1$. Thus
+\[
+ 2P=Q^3(\alpha-t)(\alpha^2+\alpha t+t^2)>
+ \tfrac34 Q^{3-\kappa}.
+\]
+In all possible cases $Q^{.0675}<4$, so $Q<2^{30}$.
+Likewise (4) forces $\log Q<15.5$ for $Z\ge5$, and the two
+bounds for $Y\ge3$ imply $Z\log Q<40$. This proves Theorem~2
+for $Q\ge2^{30}$ and finishes the deduction of Theorem~1.
+
+\lead{Removing the cutoff.}
+The remaining checks concern only the extension in Theorem~2. We use $Q>P^2\ge9$, so $\log Q>2$.
+For $Y=1$, the cubic bound and (4) give $X\le112$ and $3\le Z\le10$.
+Since $2^X>P$ in this case, $X\ge4$. For each even $X$ and each $Z$ in range the only candidate is
+\[
+ Q=1+\lfloor\sqrt[Z]{2^X}\rfloor,\qquad P=Q^Z-2^X ,
+\]
+since $Q^Z-(Q-1)^Z>\sqrt Q$. None of the 440 pairs works.
+
+For $Y\ge3$, we have $H<40$, so $Q^Z<2^{58}$,
+$X\le58$, $Y\le39$ and $Z\le19$. If $2^X>P^Y$, then
+$H<3.1/.17<27\log2$, giving $P<2^9$. Otherwise $Y\ge7$ and
+$P^7<2^{58}$ gives the same cutoff. For odd $3\le P\le511$,
+$3\le Y\le39$ and even $2\le X\le58$, form $N=2^X+P^Y$.
+For each $3\le Z\le19$ with $(P^2+1)^Z\le N<2^{58}$,
+test whether the integer $Z$th root of $N$ is exact.
+None of the 40,126 tests succeeds. The accompanying \texttt{check.py}
+uses integer bisection and checks the numerical inequalities with rational arithmetic. The bounds for $\log 2$ and $\log 3$ follow by summing the series for $2\operatorname{arctanh}((n-1)/(n+1))$ and bounding its tail by a geometric series.
+\hfill$\square$
+
+\section*{References}
+{\small\setlength\parindent{0pt}\setlength\parskip{4pt}
+\hypertarget{refL}{\textcolor{sea}{[LSS]}}\enspace
+M. Le, R. Scott and R. Styer,
+\href{https://doi.org/10.3336/gm.59.2.03}{On a conjecture concerning the number of solutions to
+$a^x+b^y=c^z$, II}, \emph{Glasnik Mat.} \textbf{59} (2024), 299--312.
+
+\hypertarget{refO}{\textcolor{sea}{[O]}}\enspace
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal's conjecture and primes of order three},
+preprint, 14 December 2026, Sections 3--7.
+
+\hypertarget{refV}{\textcolor{sea}{[V]}}\enspace
+P. M. Voutier,
+\href{https://doi.org/10.5802/jtnb.586}{Rational approximations to $\sqrt[3]{2}$ and other algebraic numbers revisited},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{19} (2007), 263--288.\par}
+\end{document}
